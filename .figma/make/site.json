@@ -1,0 +1,10 @@
+{
+  "description": "Track daily expenses and savings, manage monthly salary, and monitor savings goals and grocery budgets with a clear personal finance dashboard.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
