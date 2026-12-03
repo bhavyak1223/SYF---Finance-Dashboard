@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { supabase } from '../supabaseClient'
@@ -20,12 +21,17 @@ export function AuthScreen() {
       const { error: signUpError } = await supabase.auth.signUp({
         email: email.trim(),
         password,
+        options: {
+          emailRedirectTo: window.location.origin,
+        },
       })
 
       if (signUpError) {
         setError(signUpError.message)
       } else {
-        setMessage('Account created! Check your inbox if email confirmation is enabled, or sign in now.')
+        setMessage(
+          'Account created! Check your inbox if email confirmation is enabled, or sign in now.'
+        )
       }
     } else {
       const { error: signInError } = await supabase.auth.signInWithPassword({
@@ -47,11 +53,15 @@ export function AuthScreen() {
         <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#15803d', margin: 0 }}>
           SYF Finance
         </p>
+
         <h1 style={{ fontSize: '24px', fontWeight: 700, color: '#111827', margin: '6px 0 4px' }}>
           {isSignUp ? 'Create your account' : 'Welcome back'}
         </h1>
+
         <p style={{ fontSize: '14px', color: '#6b7280', margin: '0 0 20px' }}>
-          {isSignUp ? 'Sign up to track your personal salary, expenses, and savings.' : 'Sign in to open your personal financial dashboard.'}
+          {isSignUp
+            ? 'Sign up to track your personal salary, expenses, and savings.'
+            : 'Sign in to open your personal financial dashboard.'}
         </p>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -105,7 +115,11 @@ export function AuthScreen() {
           {isSignUp ? 'Already have an account?' : "Don't have an account yet?"}{' '}
           <button
             type="button"
-            onClick={() => { setIsSignUp(prev => !prev); setError(null); setMessage(null) }}
+            onClick={() => {
+              setIsSignUp(prev => !prev)
+              setError(null)
+              setMessage(null)
+            }}
             style={{ background: 'none', border: 'none', color: '#15803d', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline' }}
           >
             {isSignUp ? 'Sign In' : 'Sign Up'}
